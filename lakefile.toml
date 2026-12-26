@@ -1,0 +1,13 @@
+name = "SharpPowerfulGaps"
+version = "1.0.0"
+defaultTargets = ["PowerfulNeighbors"]
+allowNonModules = true
+
+[[require]]
+name = "Arithmetic"
+git = "https://github.com/lsernau/abc-lean"
+rev = "6b1a33c1a32933e35fb9584b09ac00f74f4eea16"
+
+[[lean_lib]]
+name = "PowerfulNeighbors"
+roots = ["SharpGaps", "ForwardCube", "ExactForward", "PowerfulNeighbors"]

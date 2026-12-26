@@ -1,0 +1,71 @@
+PowerfulGaps.Full (k a : ℕ) : Prop
+def PowerfulGaps.Full : ℕ → ℕ → Prop :=
+fun k a => ∀ (p : ℕ), Nat.Prime p → p ∣ a → p ^ k ∣ a
+PowerfulGaps.Forward.unit_family (H : ℕ) : ∃ Z T w, H < T ∧ T ≤ 2700 * Z ∧ 0 < w ∧ Z ^ 3 * T = 15 ^ 3 * w ^ 2 + 1
+PowerfulGaps.Forward.sharp_unit_lower (H : ℕ) :
+  ∃ N M,
+    H < N ∧
+      PowerfulGaps.Full 2 N ∧
+        (∃ w, N = 15 ^ 3 * w ^ 2) ∧
+          (∃ Z, M = Z ^ 3) ∧ PowerfulGaps.Full 3 M ∧ M ∣ N + 1 ∧ (N + 1) ^ 3 ≤ 2700 ^ 3 * M ^ 4
+PowerfulGaps.Forward.unit_upper_eps {k : ℕ} (hk : 2 ≤ k) {ε : ℝ} (hε : 0 < ε) :
+  ∃ H,
+    ∀ (N M : ℕ),
+      H < N →
+        PowerfulGaps.Full 2 N →
+          PowerfulGaps.Full k M → M ∣ N + 1 → Real.log ↑M / Real.log ↑(N + 1) < ↑k / (2 * ↑(k - 1)) + ε
+PowerfulGaps.Forward.sharp_unit_rate {ε : ℝ} (hε : 0 < ε) :
+  (∃ H,
+      ∀ (N M : ℕ),
+        H < N →
+          PowerfulGaps.Full 2 N → PowerfulGaps.Full 3 M → M ∣ N + 1 → Real.log ↑M / Real.log ↑(N + 1) < 3 / 4 + ε) ∧
+    ∀ (H : ℕ),
+      ∃ N M,
+        H < N ∧
+          PowerfulGaps.Full 2 N ∧
+            (∃ w, N = 15 ^ 3 * w ^ 2) ∧
+              (∃ Z, M = Z ^ 3) ∧ PowerfulGaps.Full 3 M ∧ M ∣ N + 1 ∧ 3 / 4 - ε < Real.log ↑M / Real.log ↑(N + 1)
+PowerfulGaps.Forward.exact_cube_gap (H : ℕ) :
+  ∃ A B K,
+    0 < A ∧
+      0 < B ∧
+        H < K ∧
+          (∃ h, K = h ^ 3) ∧
+            B + K = A ∧ PowerfulGaps.Full 3 A ∧ PowerfulGaps.Full 2 B ∧ PowerfulGaps.Full 3 K ∧ K ^ 7 ≤ 2700 ^ 9 * A ^ 3
+PowerfulGaps.sharp_gap_eps {ε : ℝ} (hε : 0 < ε) :
+  ∃ D,
+    0 < D ∧
+      ∀ {A B K : ℕ},
+        0 < A →
+          0 < B →
+            0 < K →
+              A + K = B ∨ B + K = A →
+                PowerfulGaps.Full 3 A →
+                  PowerfulGaps.Full 2 B → ↑(max A B) ≤ D * ↑K * ↑(UniqueFactorizationMonoid.radical K) ^ (5 + ε)
+PowerfulGaps.sharp_gap_rate (forward : Bool) {k : ℕ} (hk : 2 ≤ k) {ε : ℝ} (hε : 0 < ε) :
+  have E := 1 + (if k ≤ 3 then 4 else 5) / ↑k;
+  (∃ H,
+      ∀ (A B K : ℕ),
+        0 < A →
+          0 < B →
+            H < K →
+              A + K = B ∨ B + K = A →
+                PowerfulGaps.Full 3 A →
+                  PowerfulGaps.Full 2 B → PowerfulGaps.Full k K → Real.log ↑(max A B) / Real.log ↑K < E + ε) ∧
+    ∀ (H : ℕ),
+      ∃ A B K,
+        0 < A ∧
+          0 < B ∧
+            H < K ∧
+              (∃ h, K = h ^ k) ∧
+                (if forward = true then B + K = A else A + K = B) ∧
+                  PowerfulGaps.Full 3 A ∧
+                    PowerfulGaps.Full 2 B ∧ PowerfulGaps.Full k K ∧ E - ε < Real.log ↑(max A B) / Real.log ↑K
+'Theorems.abc_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerfulGaps.Forward.unit_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerfulGaps.Forward.sharp_unit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerfulGaps.Forward.unit_upper_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerfulGaps.Forward.exact_cube_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerfulGaps.sharp_gap_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerfulGaps.Forward.sharp_unit_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerfulGaps.sharp_gap_rate' depends on axioms: [propext, Classical.choice, Quot.sound]

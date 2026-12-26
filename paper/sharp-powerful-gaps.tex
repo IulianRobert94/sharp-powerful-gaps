@@ -1,0 +1,596 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Large cubes after powerful numbers and sharp bounds for gaps},pdfauthor={Iulian Robert Andrei}}
+\definecolor{ink}{HTML}{123547}
+\definecolor{accent}{HTML}{096960}
+\definecolor{teal}{HTML}{096960}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Cubes after powerful numbers}}
+\fancyhead[R]{\small\color{ink}Iulian Robert Andrei}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\spn}{\mathrm{span}}
+\newcommand{\bit}{\ell}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\sep}{\enspace$\cdot$\enspace}
+\newcommand{\Sref}[1]{\S\ref{#1}}
+\setlength{\parskip}{3pt plus 0.9pt minus 0.8pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.12}
+\allowdisplaybreaks
+\raggedbottom
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Ss}{\mathcal S}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\textbf{NUMBER THEORY}\hfill 26 December 2026}\par
+\vspace{2pt}\hrule height .6pt
+\vspace{12pt}
+{\raggedright\LARGE\bfseries\color{ink}Large cubes after powerful numbers\\and sharp bounds for gaps\par}
+\vspace{10pt}
+\noindent{\large Iulian Robert Andrei}\par
+\noindent{\small Independent researcher, Bucharest, Romania\\
+\href{mailto:andreiiulianrobert@gmail.com}{andreiiulianrobert@gmail.com}\sep
+\href{https://github.com/IulianRobert94}{github.com/IulianRobert94}}\par
+\vspace{12pt}
+
+\noindent\textbf{Abstract.}
+Let $N$ run through the powerful positive integers. The largest cube
+dividing $N+1$ has upper exponent $3/4$, even if $N$ is restricted to
+$15^3$ times a square. The same exponent holds for the largest
+cube-full divisor. We prove that no constant suffices at the endpoint
+by estimating the distribution of inverse iterates of a quintic modulo
+powers of two. We also obtain exact exponents for the size of a
+cube-full integer and a powerful integer at a $k$-full distance.
+The upper estimates use the rational $abc$ theorem. The constructions
+are independent of it.
+
+\section{Results}
+A positive integer is $k$-full if every prime occurring in it has
+exponent at least $k$. We use \emph{powerful} for $2$-full and
+\emph{cube-full} for $3$-full. Write $B_k(x)$ for the greatest
+$k$-full divisor of $x$ and $P_k(x)$ for the greatest divisor which is a
+perfect $k$th power.
+
+Erd\H os's question \cite[p.~31]{Erdos}, in the formulation of
+\cite{FC}, asks whether $B_3(N+1)=N+1$ ever occurs for a powerful $N$.
+This paper determines how large $B_3(N+1)$ can be asymptotically.
+The question of a single exceptional pair is left open here.
+
+\begin{theorem}\label{unit}
+Over powerful $N$ we have
+\[
+  \limsup_{N\to\infty}\frac{\log P_3(N+1)}{\log(N+1)}
+  =\limsup_{N\to\infty}\frac{\log B_3(N+1)}{\log(N+1)}
+  =\frac34 .
+\]
+Both equalities persist over $N=15^3 w^2$. For every $H>0$ there
+are positive integers $Z,T,w$ such that
+\begin{equation}\label{fixed}
+  Z^3T=1+15^3 w^2,\qquad H<T\le2700 Z.
+\end{equation}
+\end{theorem}
+
+Put $\LL(X)=\log X/\log\log X$ for large $X$. All logarithms are
+natural. Allowing two choices at each iteration gives the following
+improvement.
+
+\begin{theorem}\label{gain}
+Put $\gamma=3\log 2/(4000\log 5)$ and
+$\eta=1999\log 2/(2000\log 5)$. For every sufficiently large $X$ there
+are $\gg\LL(X)^\eta$ distinct $N=15^3w^2\le X$ with
+\[
+   P_3(N+1)\gg (N+1)^{3/4}\LL(N+1)^\gamma.
+\]
+\end{theorem}
+
+\begin{theorem}\label{gap}
+Let $A$ be cube-full, $B$ powerful, $K=|A-B|>0$ and $Y=\max(A,B)$.
+For every $\eps>0$ we have
+\begin{equation}\label{rad}
+   Y\ll_\eps K\,\rad(K)^{5+\eps}.
+\end{equation}
+For $k\ge2$ fixed, as $K$ runs through $k$-full gaps tending to infinity,
+\[
+   \limsup\frac{\log Y}{\log K}=
+   \begin{cases}
+     1+4/k,& k=2,3,\\
+     1+5/k,& k\ge4 .
+   \end{cases}
+\]
+The exponents hold in each order and remain the same for exact
+$k$th-power gaps. In all cases the ratio of $Y$ to $K$ raised
+to the stated exponent is unbounded.
+\end{theorem}
+
+Our constructions reach the three different boundary cases
+in Theorem~\ref{gap} by a Pell equation, the unit-gap construction and
+Danilov's identity. They allow common factors. Two recent manuscripts
+\cite{Explicit,PM} give numerical bounds in terms of $K$ using an
+additional inequality about independent orders. Our concern is the
+asymptotic exponent and the matching examples. None of the numerical
+cutoffs in those manuscripts is used below.
+
+\section{Upper bounds}
+We use the rational $abc$ theorem in \cite{Sernau}. If $a+b=c$
+are coprime positive integers, then
+$c\ll_\delta\rad(abc)^{1+\delta}$ for each $\delta>0$.
+Taking the sixth power and reparametrizing gives
+$c^{6-\theta}\ll_\theta\rad(abc)^6$ for $0<\theta<1$.
+
+\paragraph{Unit distance.}
+Write $x=N+1=MT$ with $N$ powerful and $M$ $k$-full, $k\ge2$.
+The inequalities
+\[
+  x^{1-\delta}\ll_\delta\rad(Nx)
+    \le N^{1/2} M^{1/k}T
+    \le x^{3/2}M^{-(1-1/k)}
+\]
+give an upper exponent $k/(2(k-1))$ for $M$. With $k=3$ this is
+the upper bound in Theorem~\ref{unit}.
+
+\paragraph{Variable distance.}
+Put $g=\gcd(A,B)$, $U=A/g$, $V=B/g$, $l=K/g$ and $y=Y/g$.
+The three numbers $U,V,l$ are pairwise coprime. Set
+$W=\rad(l)^2\rad(K)^4$. We claim
+\begin{equation}\label{local}
+     \rad(UVl)^6\mid U^2 V^3 W .
+\end{equation}
+A prime dividing $l$ contributes all six copies in $W$.
+A prime of $UV$ outside $g$ contributes them through $U^2$ or $V^3$.
+For primes common to $UV$ and $g$, the factor $U^2V^3$ supplies at
+least two copies and $\rad(K)^4$ supplies four.
+
+It follows that $y^{6-\theta}\ll_\theta y^5 W$.
+Since $W\le l\rad(K)^5$ and $W\le\rad(K)^6$, we obtain
+\[
+  Y\ll_\theta gW\, W^{\theta/(1-\theta)}
+    \le K\rad(K)^{5+6\theta/(1-\theta)}.
+\]
+This gives \eqref{rad} and the desired upper bound for $k\ge4$.
+
+When $k=2,3$ and $K$ is $k$-full we have the sharper
+$W^k\mid l^k K^4$. At a prime of $K$ outside $l$ this follows from
+$k$-fullness. At $p\mid l$ write $e=v_p(l)$ and $a=v_p(g)$.
+We need $6k\le ke+4(a+e)$. For $a=0$ we have $e\ge k$. For
+$a>0$ we have $a\ge3$, since $p\nmid U$ and $A=gU$ is cube-full.
+Both give the inequality. Hence $Y\ll_{\eps}K^{1+4/k+\eps}$.
+
+\section{A quintic that preserves cubes}
+Use the polynomials
+\[
+\begin{aligned}
+ H(s)&=25s^5+50s^3+45s+8,& h(s)&=H(s)/16,\\
+ S(s)&=5s^2+3,& R(s)&=5s^2-5s+8,\quad Q(s)=R(-s).
+\end{aligned}
+\]
+Direct expansion gives
+\begin{equation}\label{quintic}
+\begin{aligned}
+ 256R(h(s))&=S(s)^3 Q(s) R(s),&
+ 4R(s)&=5(2s-1)^2+27,\\
+ h(-s)&=1-h(s),&
+ R(1-s)&=R(s),\qquad H'(s)=5S(s)^2.
+\end{aligned}
+\end{equation}
+This is an affine form of the quintic used for a two-term product
+in \cite{Previous}. With $p,q$ from that note, one has
+$R(36t-4)=108q(t)$ and $36p(t)-4=h(1-(36t-4))$.
+Here the second identity in \eqref{quintic} will force the
+\emph{entire predecessor} to be powerful.
+
+\subsection{An explicit constant}
+We first give the version underlying \eqref{fixed}. Write $s=32x+24$
+and use
+\[
+ P(x)=\frac{H(32x+24)-384}{32},\quad
+ R_0(x)=R(32x+24)/16.
+\]
+Also write $S_0(x)=S(32x+24)$ and $Q_0(x)=Q(32x+24)$.
+The polynomial $P$ has integer coefficients, odd linear coefficient
+and even coefficients in degrees at least two. Thus
+$v_2(P(x)-P(y))=v_2(x-y)$ and $P$ permutes the residues modulo
+$16^n$ for every $n$. An allowed step is $y=P(x)/16\in\N$.
+For any $n\ge1$ a residue class modulo $16^n$ supports $n$ such
+steps. Indeed, given a starting class $b$ for $n-1$ steps, solve
+$P(x)\equiv16b\bmod16^n$. Take $x=x_0$ in this class with
+$x\equiv25\bmod27$ and $0\le x<27\cdot16^n$.
+At every step $y\equiv25\bmod27$ and $y\equiv2\bmod5$.
+
+For an allowed step one has $x\equiv2\bmod16$,
+$q_x=Q_0(x)/256\in\N$, $q_x\ge2$ and
+\[
+ R_0(y)=S_0(x)^3q_x R_0(x),\qquad
+ 256q_x\frac{x+1}{x+2}\le S_0(x)\frac{y+1}{y+2}.
+\]
+Indeed $Q_0(x)-S_0(x)=160x+125$,
+$2(160x+125)(x+1)\le S_0(x)$ and $y\ge2x+2$.
+Multiply over all steps, writing $U=\prod_{j<n}S_0(x_j)$ and
+$V=\prod_{j<n}q_{x_j}$. Then
+\[
+  R_0(x_n)=U^3 V R_0(x), \qquad
+  2^n\le V,\qquad 256^n V(x+1)\le U(x+2).
+\]
+We have $27\mid R_0(x)=320x^2+470x+173$ and
+$135\mid64x_n+47$. Take
+\[
+   Z=4U,\quad T=V R_0(x)/27,\quad w=(64x_n+47)/135 .
+\]
+The second identity in \eqref{quintic} gives \eqref{fixed} since
+$64R_0(x_n)=5(64x_n+47)^2+27$. Specifically,
+\[
+  2^n\le T\le \frac{U R_0(x)(x+2)}{27\cdot256^n(x+1)}
+    \le \frac{400U(x+1)^2}{27\cdot256^n}\le2700 Z .
+\]
+Now $M=Z^3$ satisfies $(N+1)^3\le2700^3 M^4$.
+This completes the proof of Theorem~\ref{unit}.
+
+For example, $n=1$ allows $x=322$. In this case
+\[
+   Z=2133351692,\quad T=2572060752827,\quad
+   w=2720178524711908057.
+\]
+There is no requirement that $T$ be cube-full.
+
+\subsection{The two inverse branches}
+Write $\nu=v_2$, $\nu(0)=\infty$ and $\Ss=8+16\Z_2$.
+All the $2$-adic arguments can be read modulo finite powers of two.
+On even residues the divided difference of $H$ is odd, so $H$
+permutes the even residues at every precision. For $s\in\Ss$ let
+$F(s)$ be the unique even solution of $H(F(s))=16s$.
+In particular $F(s)\equiv88\bmod256$. Both $F_\pm(s)=\pm F(s)$
+belong to $\Ss$ and
+\begin{equation}\label{contract}
+  \nu(F(s)-F(t))=4+\nu(s-t),\qquad \nu(F(s)+F(t))=4 .
+\end{equation}
+
+Apply the inverse maps in the order of a sign word $\omega$ of length
+$n\ge1$ starting at $8$, obtaining $b_\omega$. Two words agreeing in
+exactly their last $j<n$ signs give outputs differing to order $4(j+1)$.
+Take the positive representative $s_0=r_\omega<27\cdot16^{n+1}$ with
+\begin{equation}\label{crt}
+ r_\omega\equiv b_\omega\bmod16^{n+1},\qquad
+ r_\omega\equiv14\bmod27 .
+\end{equation}
+Apply $h$ for $+$ and $1-h$ for $-$, reading the signs in reverse
+order. Each step loses one base-$16$ digit of precision, so all
+$s_0,\ldots,s_n$ are integers in $\Ss$. Both steps preserve $14\bmod27$
+and give $3\bmod5$. Thus $w=|2s_n-1|/135$ is a positive integer.
+
+Write
+\[
+  x_*=N+1=4R(s_n)/27=1+15^3w^2,\quad
+  U=\prod_{j<n}S(s_j),\qquad M=U^3 .
+\]
+By \eqref{quintic},
+$256^n R(s_n)=U^3 R(s_0)\prod_{j<n} Q(s_j)$.
+As $\gcd(U,6)=1$, we obtain $M\mid x_*$. Set $T=x_*/M$.
+Uniformly in the word,
+\begin{equation}\label{ratio}
+\frac{T}{U}=\frac{4R(s_0)}{27\cdot256^n}\prod_{j<n}\frac{Q(s_j)}{S(s_j)}
+ \asymp\frac{s_0^2}{256^n},\qquad
+ \frac{M}{x_*^{3/4}}=(U/T)^{3/4}\asymp(16^n/s_0)^{3/2}.
+\end{equation}
+Indeed, for $|s|\ge8$ the next magnitude is between $|s|^5$ and
+$2|s|^5$, and $|Q(s)/S(s)-1|\le2/|s|$. The resulting product is bounded
+above and below by positive constants. Moreover $\log x_*\asymp5^n\log s_0$.
+
+Distinct $s_0$ give distinct $N$ for fixed $n$, even over different
+signs. The next magnitude from $a=|s_j|$ equals $g(a)\pm1/2$ with
+$g(a)=(25a^5+50a^3+45a)/16$. Since $g(a+1)-g(a)>1$, ordered
+distinct magnitudes stay strictly ordered. Finally $|2s_n-1|=2g(|s_{n-1}|)$.
+
+\begin{corollary}\label{poly}
+For fixed $0<\eps<3/4$, there are $\gg_\eps X^{2\eps/15}$ distinct
+$N=15^3w^2\le X$ with $P_3(N+1)\ge (N+1)^{3/4-\eps}$.
+\end{corollary}
+\begin{proof}
+Choose the least $n$ such that $5^n>3/(4\eps)$. Vary $s_0$ over
+one positive progression \eqref{crt} without an upper restriction.
+Then $x_*\asymp_n s_0^{2\cdot5^n}$ and
+$M\asymp_n s_0^{3(5^n-1)/2}$ by \eqref{ratio}.
+These exponents give the result since $1/(2\cdot5^n)\ge2\eps/15$.
+\end{proof}
+
+\section{Distribution of the starting residues}
+To improve the endpoint in \eqref{ratio} we need $s_0=o(16^n)$.
+We show that the signed inverse trajectories spread out at a
+quantifiable rate on the circle after applying \eqref{crt}.
+
+\subsection{Mixed differences}
+Put $G(s)=H'(F(s))=5S(F(s))^2$. For distinct $s,t\in\Ss$,
+\begin{equation}\label{diff}
+  \frac{G(s)-G(t)}{2^9(s-t)}\equiv1\bmod4 .
+\end{equation}
+In fact, with $a=F(s)$, $b=F(t)$ and $J=(H(a)-H(b))/(a-b)$,
+the quotient equals
+\[
+  \frac{25}{J}\frac{a+b}{16}\frac{5(a^2+b^2)+6}{2}.
+\]
+The three factors have residues $1,3,3$ modulo $4$.
+
+For $L$ signs set $t_0=s\in\Ss$, $t_j=\epsilon_jF(t_{j-1})$ and
+\[
+ D_L=\prod_{j=1}^L\frac{\epsilon_j}{G(t_{j-1})}.
+\]
+Fix all signs except the one at $j<L$. The ratio of $D_L$ for $+$ to
+$D_L$ for $-$ has the form
+\[
+ r(u)=-\frac{G(-u)}{G(u)}
+  \prod_{a=1}^{L-j-1}\frac{G(V_a(-u))}{G(V_a(u))},\qquad u=F(t_{j-1}),
+\]
+where $V_a$ composes the next $a$ inverse maps. Then
+\begin{equation}\label{flip}
+ \nu(r(u)+1)=13,\qquad \nu(r(u)-r(u'))=10+\nu(u-u')\quad(u\ne u').
+\end{equation}
+The first quotient differs from $1$ to order $9+\nu(2u)=13$ by
+\eqref{diff}. The remaining ones differ to order at least $17$ by
+\eqref{contract}. For the second formula, the difference between
+the first quotients has numerator
+\[
+ (G(-u)-G(-u'))G(u')+(G(u')-G(u))G(-u').
+\]
+After division by $2^9(u'-u)$ both terms have the same odd residue
+modulo $4$. Their sum has valuation one. The later quotients change
+to order at least $9+4a+\nu(u-u')$.
+
+For $i<j<L$ let $D_{\alpha\beta}$ denote the four values with these
+two signs varying. Flipping the earlier sign changes $u$ to order
+$4+4(j-i)$ by \eqref{contract}. Thus
+\begin{equation}\label{mixed}
+   \nu\left(\frac{D_{++}D_{--}}{D_{+-}D_{-+}}-1\right)=14+4(j-i)
+\end{equation}
+for every assignment of the other signs.
+
+\subsection{A character estimate}
+\begin{lemma}\label{mix}
+Let $m\ge4$, $L>2m+1$ and $\rho=\cos(\pi/32)$.
+For every multiplicative character $\chi$ of the units modulo $16^m$
+nontrivial on $1+2^{14}\Z_2$, independent fair signs satisfy
+\[
+   |\E\chi(D_L)|\le \rho^{(L-1-2m)/2}
+\]
+uniformly in $t_0$.
+\end{lemma}
+
+\begin{proof}
+Write $2^b$ for the conductor of $\chi$, so $15\le b\le4m$.
+If $2\le a<b$ and $v$ is odd, $\chi(1+2^av)$ has order $2^{b-a}$.
+Each squaring raises the valuation of the difference from $1$ by
+one, and $\chi$ is nontrivial on the two-element kernel of reduction
+from $2^b$ to $2^{b-1}$.
+
+Fix the last sign. For $15\le b\le18$ the mixed ratios of $\chi(D_L)$
+are all $1$ by \eqref{mixed}. The phase is a constant times a product
+of one-sign functions, as each flip then has a ratio independent of
+the remaining signs. By \eqref{flip}, $\nu(r(u)^2-1)=14$,
+so $\chi(r(u))$ has order between $4$ and $32$. Each one-sign
+average has modulus at most $\rho$.
+
+For $b\ge19$ put $d=\lfloor(b-15)/4\rfloor\ge1$. Split the first
+$L-1$ signs into blocks of $2d$ and fix the leftover signs.
+Concatenate the first halves as $a_1,\ldots,a_p$ and the second
+halves as $b_1,\ldots,b_p$, where
+$p=d\lfloor(L-1)/(2d)\rfloor\ge(L-1-2m)/2$.
+Encode each sign by a bit. For $W(a,b)=\chi(D_L)$ the mixed ratio at
+$a_i,b_j$ equals $1$ if $j>i$, since the distance is at least $d+1$.
+At $a_i,b_i$ the distance is $d$ and the mixed ratio has order
+between $2$ and $16$ by \eqref{mixed}.
+
+Write $W(a,b)=W(a,0)\prod_{i=1}^p W_i$, where $W_i$ is the quotient
+obtained by changing the $i$th component of the second vector from
+$0$ to $b_i$ with later components still $0$. The trivial mixed ratios
+make this factor independent of $a_j$ for $j<i$.
+Beginning with the vector $W(a,0)$, sum out $a_i$ while introducing
+$b_i$ in increasing order. For fixed earlier $b$ and later $a$ the map is
+\[
+  \begin{pmatrix}1&1\\z_0&z_1\end{pmatrix},\qquad
+ |z_0|=|z_1|=1,
+\]
+with $z_1/z_0$ the diagonal mixed ratio or its inverse.
+Its Euclidean norm is
+$\sqrt{2+|1+z_1/z_0|}\le2\rho$.
+The direct sum over the other coordinates has the same bound.
+The starting norm is $2^{p/2}$ and the final sum over $b$ costs
+at most $2^{p/2}$ by Cauchy--Schwarz. Dividing by $4^p$ gives
+$\rho^p$ as required.
+\end{proof}
+
+\subsection{From derivatives to additive characters}
+Give equal mass to the $2^n$ points $r_\omega/(27\cdot16^{n+1})$
+on the unit circle, obtaining a probability measure $\mu_n$.
+Set $m=\lfloor n/1000\rfloor\ge4$. For each nonzero integer $a$ we claim
+\begin{equation}\label{fourier}
+   |\widehat\mu_n(a)|\ll 2^{-m/2}2^{\nu(a)/8}.
+\end{equation}
+Split the inverse word after the first $m$ signs. By Cauchy--Schwarz
+in the remaining signs, the squared coefficient is bounded by the
+average over two independent prefix outputs $s,t$ of the modulus of
+the mean phase difference under a \emph{common} continuation.
+Write $x=(s-8)/16$, $y=(t-8)/16$. If $s\ne t$, let the two final
+outputs be $s',t'$ and define the odd unit $E$ by
+$s'-t'=16^{n-m}(s-t)E$.
+With $e_q(z)=\exp(2\pi i z/q)$, the phase ratio is, up to conjugation,
+\begin{equation}\label{phase}
+  e_{16^m}\big(a\,\overline{27}(x-y)E\big).
+\end{equation}
+Indeed, by \eqref{crt} the difference of the integer representatives
+is divisible by $27$ and congruent to $s'-t'$ modulo $16^{n+1}$.
+Here $\overline{27}$ denotes the inverse modulo $16^m$.
+
+Fix the first $m$ signs of the common continuation. The states now
+agree modulo $16^m$. At each subsequent step the factor entering
+$E$ is the sign divided by the divided difference of $H$ at the two
+values of $F$. This divided difference agrees with $H'$ there modulo
+$16^m$. Consequently $E$ modulo $16^m$ is a fixed unit times
+$D_{n-2m}$.
+
+If $\nu(a)+\nu(x-y)<4m-14$, the function of a unit $u$ in
+\eqref{phase}, now $e_{16^m}(\xi u)$ after absorbing the fixed unit,
+averages to zero on every coset of $1+2^{14}\Z_2$ by a geometric sum.
+Only the characters of Lemma~\ref{mix} occur in its multiplicative
+Fourier expansion. Its coefficients have sum of absolute values at
+most $2^{2m}$ by Parseval and Cauchy--Schwarz. The mean phase is
+therefore bounded in modulus by
+\[
+  2^{2m}\rho^{(n-4m-1)/2}\le2^{-m},
+\]
+using $-\log\cos(\pi/32)\ge\pi^2/2048>9/2048$ and $\log2<0.7$.
+For the remaining pairs, including $s=t$, use the bound $1$.
+Their probability is at most $2^{-m+(14+\nu(a))/4}$ since for
+different words $\nu(x-y)$ is four times the number of common final
+signs in the two prefixes. Taking square roots proves \eqref{fourier}.
+
+\subsection{A short interval}
+For $0<\delta<1/4$ take a periodic triangle of height $1$ supported on
+$[\delta,2\delta]$. Its integral is $\delta/2$, and convolution of two
+interval indicators bounds its nonconstant Fourier coefficients by
+$O(\min(\delta,1/(\delta a^2)))$. We have
+\[
+  \sum_{a\ge1}2^{\nu(a)/8}\min(\delta,1/(\delta a^2))\ll1.
+\]
+Indeed the unweighted sum over multiples of $2^j$ is $O(2^{-j})$
+by integral comparison. Summing with weights $2^{j/8}$ dominates
+the displayed sum. Hence
+\[
+   \mu_n([\delta,2\delta])\ge\delta/2-O(2^{-m/2})
+\]
+by \eqref{fourier}. Choose $\delta=C_1 2^{-m/2}$ with $C_1$
+sufficiently large. This yields $\gg2^{n-m/2}$ examples with
+$s_0\asymp16^n2^{-m/2}$. By \eqref{ratio} they satisfy
+\[
+   \log N\asymp n5^n,\qquad M/(N+1)^{3/4}\gg2^{3m/4}.
+\]
+Given large $X$, take the largest $n$ such that $C_2 n5^n\le\log X$
+for an absolute $C_2$ covering the upper height estimate.
+Then $5^n\asymp\LL(X)$ and $\LL(N+1)\asymp 5^n$ for each example.
+This proves Theorem~\ref{gain}.
+
+\section{Matching lower bounds at perfect-power gaps}
+We give constructions with a gain at each endpoint of Theorem~\ref{gap}.
+
+\paragraph{Square and cube gaps.}
+Let $k=2$ or $3$. Suppose $N$ is powerful, $Z^3T=N\pm1$ and
+$M=Z^3$. Take
+\[
+  A=T^{k+1}Z^3,\qquad B=T^kN,\qquad K=T^k.
+\]
+Then $A$ is cube-full and $B$ powerful. In both orders,
+\[
+  \frac{A}{K^{1+4/k}}=(Z/T)^3
+       =\left(\frac{M}{(N\pm1)^{3/4}}\right)^4.
+\]
+With the plus sign apply Theorem~\ref{gain}. Along its constructed
+sequence $\log T\sim(\log N)/4$ by \eqref{ratio} and the choice of
+$s_0$. This gives $Y/K^{1+4/k}\gg\LL(K)^{4\gamma}$.
+
+For the other order let $j\ge1$, $m=3\cdot5^{j-1}$, and write
+\[
+   x+w\sqrt3=(5+3\sqrt3)(2+\sqrt3)^m .
+\]
+Then $x^2-3w^2=-2$ and $x\equiv1\bmod3$ since $m$ is odd.
+Writing $u=(x-1)/3$ gives
+\[
+  w^2=3u^2+2u+1,\qquad
+  N=((u-1)w)^2=1+(x-5)u^3.
+\]
+Since $(2+\sqrt3)^3=26+15\sqrt3\equiv1\bmod5$, the binomial theorem
+gives $5^j\mid x-5$. Take $b=5^{\lfloor j/3\rfloor}$,
+$Z=bu$ and $T=(x-5)/b^3$. As $\log N\asymp m$ and $N\asymp u^4$,
+we obtain $M\gg N^{3/4}\log N$ and again $\log T\sim(\log N)/4$.
+Thus $Y/K^{1+4/k}\gg_k(\log K)^4$.
+
+\paragraph{Higher powers.}
+For $k\ge4$ use the Danilov construction in the form given by
+Dujella \cite[p.~5 of the linked preprint]{Dujella}. For integers satisfying $z^2+1=5w^2$ put
+\[
+ u=5(z^2+6z+4),\qquad v=25w(z^2+9z+19).
+\]
+Then $v^2-u^3=3375(2z+11)$.
+Let $\phi=(1+\sqrt5)/2$. For $j\ge1$ choose either $c=2$ or $c=-1$ and set
+\[
+  e=-5+16c\cdot7^{j-1},\qquad z+w\sqrt5=\phi^e.
+\]
+The exponent is odd and divisible by $3$, so $\phi^3=2+\sqrt5$ gives
+integral coordinates with norm $-1$. The two choices of $c$ make $z$
+tend to opposite infinities. Moreover,
+$\phi^8=(47+21\sqrt5)/2\equiv-1\bmod7$. Consequently
+\[
+  \phi^e\equiv\phi^{-5}=(-11+5\sqrt5)/2
+       \pmod{7^j\Z[\phi]}.
+\]
+Taking traces shows $7^j\mid 2z+11$.
+Set $J=3375|2z+11|$, $b=7^{\lfloor j/k\rfloor}$ and $D=J/b^k$.
+Then
+\[
+   A=D^{k-1}u^3,\qquad B=D^{k-1}v^2,\qquad K=(bD)^k
+\]
+have the required fullness properties and gap, with either order.
+As $u^3\asymp J^6$ and $\log K\asymp_k7^j$, we get
+\[
+   Y/K^{1+5/k}\asymp b^{5(k-1)}
+      \gg_k(\log K)^{5(1-1/k)} .
+\]
+This completes the proof of Theorem~\ref{gap}. The same unscaled
+examples show the need for the $\eps$ in \eqref{rad}, since
+$J/\rad(J)\ge7^{j-1}$ and $u^3\asymp J^6$.
+
+\section{Formal verification and scope}
+The accompanying Lean 4.36.0 project proves Theorem~\ref{unit} in
+the equivalent $\eps$ formulation, including the explicit
+construction \eqref{fixed}. For Theorem~\ref{gap} it proves
+\eqref{rad} and the exact exponents in both orders, with exact
+power gaps on the lower side. The proofs of the lower estimates in
+Lean use the simpler fixed-constant versions of the constructions.
+The distribution argument, Corollary~\ref{poly} and the unbounded
+ratios at the endpoints are paper proofs.
+
+In \file{PowerfulNeighbors.lean} the final checks include
+\code{Forward.sharp_unit_rate} and \code{sharp_gap_rate}
+in the namespace \code{PowerfulGaps}. The upper estimates use the proved
+theorem \code{Theorems.abc_explicit} in revision \code{6b1a33c1a329}
+of \cite{Sernau}. Each main theorem depends only on
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+Sutherland's checks \cite{MIT} concern the imported library.
+
+\paragraph{Acknowledgements.}
+OpenAI Codex was used for mathematical exploration, the development
+of the proofs, literature searches, Lean formalization and writing.
+
+\begin{thebibliography}{9}\small
+\bibitem{Previous} I.~R.~Andrei.
+\href{https://github.com/IulianRobert94/erdos367-rfull-consecutive/blob/6cfe6aa39dddbcd1bbe9e44a818a4f6c424bc8a7/rfull-consecutive.tex\#L191-L201}{The $r$-full parts of two consecutive integers}.
+Research note, subsection on the iterated quintic (2026).
+\bibitem{Dujella} A.~Dujella.
+\href{https://web.math.pmf.unizg.hr/~duje/pdf/hall3.pdf}{On Hall's conjecture}.
+\emph{Acta Arith.} 147 (2011), 397--402.
+\bibitem{Erdos} P.~Erd\H os.
+\href{https://users.renyi.hu/~p_erdos/1976-39.pdf}{Problems and results on number theoretic properties of consecutive integers and related questions}.
+Proc. Fifth Manitoba Conference on Numerical Mathematics, 25--44.
+\bibitem{FC} Formal Conjectures contributors.
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/366.lean}{Erd\H os problem 366}, statement \code{erdos_366}.
+\bibitem{Explicit} justin.
+\href{https://hexagonmath.org/pdf/2612.02830v1}{Explicit gaps between cube-full and powerful integers}.
+Research manuscript, 16 December 2026.
+\bibitem{PM} S.~Pineda Montoya.
+\href{https://hexagonmath.org/pdf/2612.06748v1}{Spectral gaps and powerful neighbours}.
+Research manuscript (2026).
+\bibitem{Sernau} L.~Sernau. \href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Theorems/Abc.lean}{\texttt{abc-lean}, Theorems.Abc}.
+Lean edition of the work of L.~Alp\"oge, an anonymous collaborator and Claude (2026).
+\bibitem{MIT} A.~V.~Sutherland.
+\href{https://math.mit.edu/~drew/abc-lean/}{Lean verification of \texttt{lsernau/abc-lean}} (20 December 2026).
+\end{thebibliography}
+\end{document}
